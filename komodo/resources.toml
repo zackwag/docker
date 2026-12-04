@@ -41,22 +41,6 @@ UPLOAD_TOKEN=[[UPLOAD_TOKEN]]
 ##
 
 [[stack]]
-name = "channels2mqtt"
-[stack.config]
-server = "app-stacks"
-poll_for_updates = true
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/channels2mqtt"
-file_paths = ["compose.yaml"]
-environment = """
-CHANNELS2MQTT_PASSWORD=[[CHANNELS2MQTT_PASSWORD]]
-"""
-
-##
-
-[[stack]]
 name = "container-backup-caddy"
 [stack.config]
 server = "caddy"
@@ -92,22 +76,6 @@ auto_update_all_services = true
 linked_repo = "docker"
 run_directory = "stacks/dashboard"
 file_paths = ["compose.yaml"]
-
-##
-
-[[stack]]
-name = "ecobeealerts2mqtt"
-[stack.config]
-server = "app-stacks"
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/ecobeealerts2mqtt"
-file_paths = ["compose.yaml"]
-environment = """
-ECOBEEALERTS2MQTT_PASSWORD=[[ECOBEEALERTS2MQTT_PASSWORD]]
-ECOBEE_API_KEY=[[ECOBEE_API_KEY]]
-"""
 
 ##
 
@@ -187,28 +155,23 @@ file_paths = ["compose.yaml"]
 ##
 
 [[stack]]
-name = "mqtt-explorer"
+name = "mqtt"
 [stack.config]
 server = "app-stacks"
 poll_for_updates = true
 auto_update = true
-auto_update_all_services = true
+# Only redeploy the service whose image changed, so one bridge's update doesn't restart the others.
+auto_update_all_services = false
 linked_repo = "docker"
-run_directory = "stacks/mqtt-explorer"
+run_directory = "stacks/mqtt"
 file_paths = ["compose.yaml"]
-
-##
-
-[[stack]]
-name = "nut2mqtt"
-[stack.config]
-server = "app-stacks"
-poll_for_updates = true
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/nut2mqtt"
-file_paths = ["compose.yaml"]
+environment = """
+CHANNELS2MQTT_PASSWORD=[[CHANNELS2MQTT_PASSWORD]]
+ECOBEEALERTS2MQTT_PASSWORD=[[ECOBEEALERTS2MQTT_PASSWORD]]
+ECOBEE_API_KEY=[[ECOBEE_API_KEY]]
+STARLING2MQTT_API_KEY=[[STARLING2MQTT_API_KEY]]
+STARLING2MQTT_PASSWORD=[[STARLING2MQTT_PASSWORD]]
+"""
 
 ##
 
@@ -285,23 +248,6 @@ SAMBA_ADMIN_USER=[[SAMBA_ADMIN_USER]]
 SAMBA_ADMIN_PASSWORD=[[SAMBA_ADMIN_PASSWORD]]
 SAMBA_RETROARCH_USER=[[SAMBA_RETROARCH_USER]]
 SAMBA_RETROARCH_PASSWORD=[[SAMBA_RETROARCH_PASSWORD]]
-"""
-
-##
-
-[[stack]]
-name = "starling2mqtt"
-[stack.config]
-server = "app-stacks"
-poll_for_updates = true
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/starling2mqtt"
-file_paths = ["compose.yaml"]
-environment = """
-STARLING2MQTT_API_KEY=[[STARLING2MQTT_API_KEY]]
-STARLING2MQTT_PASSWORD=[[STARLING2MQTT_PASSWORD]]
 """
 
 ##

@@ -1,0 +1,57 @@
+services:
+  channels2mqtt:
+    image: zackwag/channels2mqtt:latest
+    container_name: channels2mqtt
+    restart: unless-stopped
+    environment:
+      - CHANNELS_HOST=192.168.4.25
+      - MQTT_HOST=192.168.4.90
+      - MQTT_USER=channels2mqtt
+      - MQTT_PASS=${CHANNELS2MQTT_PASSWORD}
+      - INCLUDE_IMPORTS=false
+  ecobee-alerts-2-mqtt:
+    image: zackwag/ecobeealerts2mqtt:latest
+    container_name: ecobeealerts2mqtt
+    restart: unless-stopped
+    environment:
+      - ECOBEE_API_KEY=${ECOBEE_API_KEY}
+      - MQTT_HOST=192.168.4.90
+      - MQTT_USERNAME=ecobeealerts2mqtt
+      - MQTT_PASSWORD=${ECOBEEALERTS2MQTT_PASSWORD}
+    volumes:
+      - /docker/ecobeealerts2mqtt/data:/data
+  mqtt-explorer:
+    image: smeagolworms4/mqtt-explorer:latest
+    container_name: mqtt-explorer
+    restart: unless-stopped
+    ports:
+      - "4321:4000"
+    volumes:
+      - /docker/mqtt-explorer/data:/data
+  nut2mqtt:
+    image: zackwag/nut2mqtt:latest
+    container_name: nut2mqtt
+    restart: unless-stopped
+    init: true
+    privileged: true
+    devices:
+      - /dev/bus/usb:/dev/bus/usb
+    volumes:
+      - /docker/nut2mqtt/nut:/etc/nut:ro
+      - /docker/nut2mqtt/config/config.yaml:/data/config.yaml:ro
+      - /docker/nut2mqtt/data:/data
+      - /dev/bus/usb:/dev/bus/usb
+  starling2mqtt:
+    image: zackwag/starling2mqtt:latest
+    container_name: starling2mqtt
+    restart: unless-stopped
+    init: true
+    environment:
+      - STARLING_HOST=192.168.4.94
+      - STARLING_API_KEY=${STARLING2MQTT_API_KEY}
+      - MQTT_BROKER=192.168.4.90
+      - MQTT_USERNAME=starling2mqtt
+      - MQTT_PASSWORD=${STARLING2MQTT_PASSWORD}
+    volumes:
+      - /docker/starling2mqtt/config/config.yaml:/data/config.yaml:ro
+      - /docker/starling2mqtt/data:/data
