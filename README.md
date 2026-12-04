@@ -23,12 +23,12 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 | eero-ui | App stacks LXC | Eero mesh network dashboard |
 | homepage | App stacks LXC | Homepage dashboard |
 | it-tools | App stacks LXC | IT Tools developer utilities |
-| miniflux | App stacks LXC | Miniflux RSS reader + Postgres |
 | mqtt-explorer | App stacks LXC | MQTT Explorer broker browser |
 | nut2mqtt | App stacks LXC | NUT UPS status to Home Assistant via MQTT |
 | phila-trashday | App stacks LXC | Philadelphia trash and recycling day page and calendar feeds |
 | radio | App stacks LXC | Icecast + Darkice internet radio |
 | retroarch-webdav | App stacks LXC | WebDAV access to RetroArch saves/states |
+| rss | App stacks LXC | Miniflux RSS reader + Postgres |
 | samba | App stacks LXC | Samba file share |
 | slash | App stacks LXC | Link shortener |
 | starling2mqtt | App stacks LXC | Starling Home Hub (Nest) to Home Assistant via MQTT |
