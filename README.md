@@ -31,10 +31,14 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 
 ## Repository Structure
 
-```bash
-opt/stacks/<stack-name>/compose.yaml   # Docker Compose files
-komodo/resources.toml                  # Komodo resource definitions
+```text
+komodo/resources.toml                      # Komodo servers, stacks, repos, procedures and the Resource Sync
+stacks/<stack-name>/compose.yaml           # One Compose file per stack, the stack's run_directory
+stacks/container-backup-*/containers.json  # What each backup container backs up (reference copy)
+stacks/container-backup-core/spokes.json   # Backup spokes the hub reaches (reference copy)
 ```
+
+The backup containers read their config from `/docker/container-backup-*/config/` on each LXC, not from this repo. When a backup entry changes here, make the same change there.
 
 ## Setup
 
@@ -114,3 +118,13 @@ Containers with persistent data:
 ## Updating Stacks
 
 Stacks are set to auto-update daily via Komodo's Global Auto Update procedure. To manually update a stack, deploy it from the Komodo UI.
+
+## Renaming or Removing a Stack
+
+The Resource Sync doesn't delete stacks, so renaming or removing one in `komodo/resources.toml` leaves the old stack and its containers running. A renamed stack also can't deploy alongside the old one, since `container_name` and ports would conflict. For either change:
+
+1. In Komodo, destroy the old stack to stop its containers and free its ports.
+1. Merge. For a rename, let the sync create the new stack, then deploy it.
+1. Delete the old stack in Komodo.
+
+When renaming, keep each service's `container_name` and `/docker/<name>` paths so data and backup config don't have to move. When removing, clean up the stack's Komodo variables and its `/docker/<name>` data on the LXC.
