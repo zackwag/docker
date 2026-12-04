@@ -13,10 +13,10 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 
 | Stack | Host | Description |
 |-------|------|-------------|
+| backup | App stacks LXC | Backup hub for app stacks LXC |
+| backup-caddy | Caddy LXC | Backup spoke for Caddy LXC |
 | blog | App stacks LXC | Blog platform |
 | caddy | Caddy LXC | Caddy reverse proxy + caddy-ui |
-| container-backup-caddy | Caddy LXC | Backup spoke for Caddy LXC |
-| container-backup-core | App stacks LXC | Backup hub for app stacks LXC |
 | dashboard | App stacks LXC | Homepage dashboard |
 | eero | App stacks LXC | Eero mesh network dashboard |
 | files | App stacks LXC | File transfer service |
@@ -34,8 +34,8 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 ```text
 komodo/resources.toml                      # Komodo servers, stacks, repos, procedures and the Resource Sync
 stacks/<stack-name>/compose.yaml           # One Compose file per stack, the stack's run_directory
-stacks/container-backup-*/containers.json  # What each backup container backs up (reference copy)
-stacks/container-backup-core/spokes.json   # Backup spokes the hub reaches (reference copy)
+stacks/backup*/containers.json             # What each backup container backs up (reference copy)
+stacks/backup/spokes.json                  # Backup spokes the hub reaches (reference copy)
 ```
 
 The backup containers read their config from `/docker/container-backup-*/config/` on each LXC, not from this repo. When a backup entry changes here, make the same change there.
@@ -108,12 +108,12 @@ Containers with persistent data:
   lxc.mount.entry: /dev/snd dev/snd none bind,optional,create=dir
   ```
 
-- Install rclone and the Docker rclone volume plugin for `container-backup-core`
+- Install rclone and the Docker rclone volume plugin for the `backup` stack
 
 #### Caddy LXC
 
 - Enable FUSE in LXC features: `features: nesting=1,keyctl=1,fuse=1`
-- Install rclone and the Docker rclone volume plugin for `container-backup-caddy`
+- Install rclone and the Docker rclone volume plugin for the `backup-caddy` stack
 - Port forward 80 and 443 to this LXC in your router
 
 ## Updating Stacks

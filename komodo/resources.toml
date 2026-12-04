@@ -13,6 +13,32 @@ enabled = true
 ##
 
 [[stack]]
+name = "backup"
+[stack.config]
+server = "app-stacks"
+poll_for_updates = true
+auto_update = true
+auto_update_all_services = true
+linked_repo = "docker"
+run_directory = "stacks/backup"
+file_paths = ["compose.yaml"]
+
+##
+
+[[stack]]
+name = "backup-caddy"
+[stack.config]
+server = "caddy"
+poll_for_updates = true
+auto_update = true
+auto_update_all_services = true
+linked_repo = "docker"
+run_directory = "stacks/backup-caddy"
+file_paths = ["compose.yaml"]
+
+##
+
+[[stack]]
 name = "blog"
 [stack.config]
 server = "app-stacks"
@@ -37,32 +63,6 @@ file_paths = ["compose.yaml"]
 environment = """
 UPLOAD_TOKEN=[[UPLOAD_TOKEN]]
 """
-
-##
-
-[[stack]]
-name = "container-backup-caddy"
-[stack.config]
-server = "caddy"
-poll_for_updates = true
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/container-backup-caddy"
-file_paths = ["compose.yaml"]
-
-##
-
-[[stack]]
-name = "container-backup-core"
-[stack.config]
-server = "app-stacks"
-poll_for_updates = true
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/container-backup-core"
-file_paths = ["compose.yaml"]
 
 ##
 
