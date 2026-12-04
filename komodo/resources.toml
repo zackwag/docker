@@ -104,6 +104,19 @@ file_paths = ["compose.yaml"]
 ##
 
 [[stack]]
+name = "dashboard"
+[stack.config]
+server = "app-stacks"
+poll_for_updates = true
+auto_update = true
+auto_update_all_services = true
+linked_repo = "docker"
+run_directory = "stacks/dashboard"
+file_paths = ["compose.yaml"]
+
+##
+
+[[stack]]
 name = "ecobeealerts2mqtt"
 [stack.config]
 server = "app-stacks"
@@ -144,19 +157,6 @@ auto_update = true
 auto_update_all_services = true
 linked_repo = "docker"
 run_directory = "stacks/files"
-file_paths = ["compose.yaml"]
-
-##
-
-[[stack]]
-name = "homepage"
-[stack.config]
-server = "app-stacks"
-poll_for_updates = true
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/homepage"
 file_paths = ["compose.yaml"]
 
 ##
