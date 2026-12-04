@@ -20,7 +20,7 @@ No automated tests. Changes to `komodo/resources.toml` affect real infrastructur
 
 - `komodo/resources.toml` — Komodo servers, stacks, repos, procedures and the Resource Sync. Each `[[stack]]` points at its Compose file with `run_directory`.
 - `stacks/<stack-name>/compose.yaml` — one Compose file per stack. Komodo can also edit these from its UI, which commits straight to `main` as `[Komodo] ... Write Stack File`, so pull before branching.
-- `stacks/backup*/containers.json` and `stacks/backup/spokes.json` — reference copies of the backup config. The containers read the live copies from `/docker/container-backup-*/config/` on each LXC, so a change here also has to be made there.
+- `stacks/backup/containers.json`, `stacks/caddy/containers.json` and `stacks/backup/spokes.json` — reference copies of the backup config. The containers read the live copies from `/docker/container-backup-*/config/` on each LXC, so a change here also has to be made there.
 - Renaming or removing a stack needs manual Komodo steps, because the Resource Sync doesn't delete stacks. See "Renaming or Removing a Stack" in `README.md`.
 
 ## Commit and PR conventions

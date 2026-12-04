@@ -26,19 +26,6 @@ file_paths = ["compose.yaml"]
 ##
 
 [[stack]]
-name = "backup-caddy"
-[stack.config]
-server = "caddy"
-poll_for_updates = true
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/backup-caddy"
-file_paths = ["compose.yaml"]
-
-##
-
-[[stack]]
 name = "blog"
 [stack.config]
 server = "app-stacks"
@@ -56,7 +43,8 @@ name = "caddy"
 [stack.config]
 server = "caddy"
 auto_update = true
-auto_update_all_services = true
+# Only redeploy the service whose image changed, so a caddy-ui or backup update doesn't restart Caddy.
+auto_update_all_services = false
 linked_repo = "docker"
 run_directory = "stacks/caddy"
 file_paths = ["compose.yaml"]

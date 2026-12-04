@@ -14,9 +14,8 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 | Stack | Host | Description |
 |-------|------|-------------|
 | backup | App stacks LXC | Backup hub for app stacks LXC |
-| backup-caddy | Caddy LXC | Backup spoke for Caddy LXC |
 | blog | App stacks LXC | Blog platform |
-| caddy | Caddy LXC | Caddy reverse proxy + caddy-ui |
+| caddy | Caddy LXC | Caddy reverse proxy + caddy-ui + backup spoke for Caddy LXC |
 | dashboard | App stacks LXC | Homepage dashboard |
 | eero | App stacks LXC | Eero mesh network dashboard |
 | files | App stacks LXC | File transfer service |
@@ -34,7 +33,7 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 ```text
 komodo/resources.toml                      # Komodo servers, stacks, repos, procedures and the Resource Sync
 stacks/<stack-name>/compose.yaml           # One Compose file per stack, the stack's run_directory
-stacks/backup*/containers.json             # What each backup container backs up (reference copy)
+stacks/{backup,caddy}/containers.json      # What each backup container backs up (reference copy)
 stacks/backup/spokes.json                  # Backup spokes the hub reaches (reference copy)
 ```
 
@@ -113,7 +112,7 @@ Containers with persistent data:
 #### Caddy LXC
 
 - Enable FUSE in LXC features: `features: nesting=1,keyctl=1,fuse=1`
-- Install rclone and the Docker rclone volume plugin for the `backup-caddy` stack
+- Install rclone and the Docker rclone volume plugin for the backup spoke in the `caddy` stack
 - Port forward 80 and 443 to this LXC in your router
 
 ## Updating Stacks
