@@ -13,6 +13,7 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 
 | Stack | Host | Description |
 |-------|------|-------------|
+| blog | App stacks LXC | Blog platform |
 | caddy | Caddy LXC | Caddy reverse proxy + caddy-ui |
 | channels-addons | App stacks LXC | MLBserver + FastChannels + PrismCast + Criterion 24/7 bridge for Channels DVR |
 | channels2mqtt | App stacks LXC | Channels DVR to Home Assistant via MQTT |
@@ -34,7 +35,6 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 | starling2mqtt | App stacks LXC | Starling Home Hub (Nest) to Home Assistant via MQTT |
 | transfersh | App stacks LXC | File transfer service |
 | wfmzplus-bridge | App stacks LXC | WFMZ+ live channels as an M3U playlist for Channels DVR, built from the private wfmzplus-bridge repo |
-| writefreely | App stacks LXC | Blog platform |
 
 ## Repository Structure
 

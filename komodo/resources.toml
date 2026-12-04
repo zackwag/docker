@@ -13,6 +13,19 @@ enabled = true
 ##
 
 [[stack]]
+name = "blog"
+[stack.config]
+server = "app-stacks"
+poll_for_updates = true
+auto_update = true
+auto_update_all_services = true
+linked_repo = "docker"
+run_directory = "stacks/blog"
+file_paths = ["compose.yaml"]
+
+##
+
+[[stack]]
 name = "caddy"
 [stack.config]
 server = "caddy"
@@ -304,19 +317,6 @@ run_build = true
 environment = """
 WFMZPLUS_BRIDGE_PORT=3139
 """
-
-##
-
-[[stack]]
-name = "writefreely"
-[stack.config]
-server = "app-stacks"
-poll_for_updates = true
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/writefreely"
-file_paths = ["compose.yaml"]
 
 ##
 
