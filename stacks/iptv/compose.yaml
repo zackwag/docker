@@ -54,8 +54,8 @@ services:
       - CRITERION_PASSWORD=${CRITERION_PASSWORD}
       - TMDB_API_KEY=${TMDB_API_KEY}
   vlc-bridge-pbs:
-      image: registry.gitlab.com/miibeez/vlc-bridge-pbs:latest
-      container_name: vlc-bridge-pbs
-      restart: unless-stopped
-      ports:
-          - 3137:7777
+    image: registry.gitlab.com/miibeez/vlc-bridge-pbs:latest
+    container_name: vlc-bridge-pbs
+    restart: unless-stopped
+    ports:
+      - 3137:7777
