@@ -18,7 +18,7 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 | container-backup-caddy | Caddy LXC | Backup spoke for Caddy LXC |
 | container-backup-core | App stacks LXC | Backup hub for app stacks LXC |
 | dashboard | App stacks LXC | Homepage dashboard |
-| eero-ui | App stacks LXC | Eero mesh network dashboard |
+| eero | App stacks LXC | Eero mesh network dashboard |
 | files | App stacks LXC | File transfer service |
 | iptv | App stacks LXC | IPTV feeds for Channels DVR: MLBserver, FastChannels, iptv-catalog + EPG, Criterion 24/7 bridge, PBS VLC bridge |
 | it-tools | App stacks LXC | IT Tools developer utilities |

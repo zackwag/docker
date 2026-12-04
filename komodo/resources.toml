@@ -80,14 +80,14 @@ file_paths = ["compose.yaml"]
 ##
 
 [[stack]]
-name = "eero-ui"
+name = "eero"
 [stack.config]
 server = "app-stacks"
 poll_for_updates = true
 auto_update = true
 auto_update_all_services = true
 linked_repo = "docker"
-run_directory = "stacks/eero-ui"
+run_directory = "stacks/eero"
 file_paths = ["compose.yaml"]
 environment = """
 EERO_UI_SESSION_SECRET=[[EERO_UI_SESSION_SECRET]]
