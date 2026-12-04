@@ -8,7 +8,7 @@ There's no local build — this repo is data (Komodo resource definitions), appl
 
 ## Development
 
-Edits are typically to `komodo/resources.toml` (server/stack definitions). Verify a change by running the Komodo sync against a non-production instance if possible before merging, since this drives real infrastructure.
+Edits are typically to a stack's Compose file under `stacks/` or to `komodo/resources.toml` (server/stack definitions). Verify a change by running the Komodo sync against a non-production instance if possible before merging, since this drives real infrastructure.
 
 ## Commit messages and pull requests
 
