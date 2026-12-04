@@ -22,6 +22,7 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 | container-backup-core | App stacks LXC | Backup hub for app stacks LXC |
 | ecobeealerts2mqtt | App stacks LXC | Ecobee alerts to Home Assistant via MQTT |
 | eero-ui | App stacks LXC | Eero mesh network dashboard |
+| files | App stacks LXC | File transfer service |
 | homepage | App stacks LXC | Homepage dashboard |
 | it-tools | App stacks LXC | IT Tools developer utilities |
 | mqtt-explorer | App stacks LXC | MQTT Explorer broker browser |
@@ -33,7 +34,6 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 | samba | App stacks LXC | Samba file share |
 | slash | App stacks LXC | Link shortener |
 | starling2mqtt | App stacks LXC | Starling Home Hub (Nest) to Home Assistant via MQTT |
-| transfersh | App stacks LXC | File transfer service |
 | wfmzplus-bridge | App stacks LXC | WFMZ+ live channels as an M3U playlist for Channels DVR, built from the private wfmzplus-bridge repo |
 
 ## Repository Structure
