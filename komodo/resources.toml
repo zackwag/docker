@@ -41,27 +41,6 @@ UPLOAD_TOKEN=[[UPLOAD_TOKEN]]
 ##
 
 [[stack]]
-name = "channels-addons"
-[stack.config]
-server = "app-stacks"
-poll_for_updates = true
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/channels-addons"
-file_paths = ["compose.yaml"]
-environment = """
-MLB_USERNAME=[[MLB_USERNAME]]
-MLB_PASSWORD=[[MLB_PASSWORD]]
-PRISMCAST_NOVNC_PASSWORD=[[PRISMCAST_NOVNC_PASSWORD]]
-CRITERION_EMAIL=[[CRITERION_EMAIL]]
-CRITERION_PASSWORD=[[CRITERION_PASSWORD]]
-TMDB_API_KEY=[[TMDB_API_KEY]]
-"""
-
-##
-
-[[stack]]
 name = "channels2mqtt"
 [stack.config]
 server = "app-stacks"
@@ -158,6 +137,27 @@ auto_update_all_services = true
 linked_repo = "docker"
 run_directory = "stacks/files"
 file_paths = ["compose.yaml"]
+
+##
+
+[[stack]]
+name = "iptv"
+[stack.config]
+server = "app-stacks"
+poll_for_updates = true
+auto_update = true
+auto_update_all_services = true
+linked_repo = "docker"
+run_directory = "stacks/iptv"
+file_paths = ["compose.yaml"]
+environment = """
+MLB_USERNAME=[[MLB_USERNAME]]
+MLB_PASSWORD=[[MLB_PASSWORD]]
+PRISMCAST_NOVNC_PASSWORD=[[PRISMCAST_NOVNC_PASSWORD]]
+CRITERION_EMAIL=[[CRITERION_EMAIL]]
+CRITERION_PASSWORD=[[CRITERION_PASSWORD]]
+TMDB_API_KEY=[[TMDB_API_KEY]]
+"""
 
 ##
 
