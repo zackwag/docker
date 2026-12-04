@@ -24,9 +24,9 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 | it-tools | App stacks LXC | IT Tools developer utilities |
 | links | App stacks LXC | Link shortener |
 | mqtt | App stacks LXC | MQTT bridges to Home Assistant (Channels DVR, Ecobee alerts, NUT UPS, Starling Home Hub) + MQTT Explorer |
-| phila-trashday | App stacks LXC | Philadelphia trash and recycling day page and calendar feeds |
 | radio | App stacks LXC | Icecast + Darkice internet radio |
 | rss | App stacks LXC | Miniflux RSS reader + Postgres |
+| trashday | App stacks LXC | Philadelphia trash and recycling day page and calendar feeds |
 | wfmzplus-bridge | App stacks LXC | WFMZ+ live channels as an M3U playlist for Channels DVR, built from the private wfmzplus-bridge repo |
 
 ## Repository Structure
