@@ -2,6 +2,8 @@ services:
   writefreely:
     # Pinned: upstream `latest` tracks develop, and upgrades need a manual `writefreely db migrate`.
     image: ghcr.io/writefreely/writefreely:v0.17.3
+    # The image runs from /go; config, database and keys live on the /data volume.
+    command: ["-c", "/data/config.ini"]
     container_name: writefreely
     restart: unless-stopped
     ports:
