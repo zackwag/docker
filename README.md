@@ -82,10 +82,11 @@ Containers with persistent data:
 - `homepage` — dashboard config
 - `icecast` — icecast config
 - `iptv-catalog` — channel catalog and custom playlists (SQLite)
-- `mlbserver` — MLB account data
 - `miniflux-db` — Miniflux feeds, entries and users
+- `mlbserver` — MLB account data
 - `mqtt-explorer` — MQTT Explorer settings
 - `nut2mqtt` — NUT config, bridge config and data
+- `phila-trashday` — saved addresses and their feed IDs
 - `slash` — link shortener database
 - `starling2mqtt` — bridge config and data
 - `transfersh` — uploaded files
