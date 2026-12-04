@@ -15,24 +15,20 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 |-------|------|-------------|
 | blog | App stacks LXC | Blog platform |
 | caddy | Caddy LXC | Caddy reverse proxy + caddy-ui |
-| channels2mqtt | App stacks LXC | Channels DVR to Home Assistant via MQTT |
 | container-backup-caddy | Caddy LXC | Backup spoke for Caddy LXC |
 | container-backup-core | App stacks LXC | Backup hub for app stacks LXC |
 | dashboard | App stacks LXC | Homepage dashboard |
-| ecobeealerts2mqtt | App stacks LXC | Ecobee alerts to Home Assistant via MQTT |
 | eero-ui | App stacks LXC | Eero mesh network dashboard |
 | files | App stacks LXC | File transfer service |
 | iptv | App stacks LXC | IPTV feeds for Channels DVR: MLBserver, FastChannels, iptv-catalog + EPG, Criterion 24/7 bridge, PBS VLC bridge |
 | it-tools | App stacks LXC | IT Tools developer utilities |
 | links | App stacks LXC | Link shortener |
-| mqtt-explorer | App stacks LXC | MQTT Explorer broker browser |
-| nut2mqtt | App stacks LXC | NUT UPS status to Home Assistant via MQTT |
+| mqtt | App stacks LXC | MQTT bridges to Home Assistant (Channels DVR, Ecobee alerts, NUT UPS, Starling Home Hub) + MQTT Explorer |
 | phila-trashday | App stacks LXC | Philadelphia trash and recycling day page and calendar feeds |
 | radio | App stacks LXC | Icecast + Darkice internet radio |
 | retroarch-webdav | App stacks LXC | WebDAV access to RetroArch saves/states |
 | rss | App stacks LXC | Miniflux RSS reader + Postgres |
 | samba | App stacks LXC | Samba file share |
-| starling2mqtt | App stacks LXC | Starling Home Hub (Nest) to Home Assistant via MQTT |
 | wfmzplus-bridge | App stacks LXC | WFMZ+ live channels as an M3U playlist for Channels DVR, built from the private wfmzplus-bridge repo |
 
 ## Repository Structure
