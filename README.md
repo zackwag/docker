@@ -22,7 +22,7 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 | ecobeealerts2mqtt | App stacks LXC | Ecobee alerts to Home Assistant via MQTT |
 | eero-ui | App stacks LXC | Eero mesh network dashboard |
 | files | App stacks LXC | File transfer service |
-| iptv | App stacks LXC | MLBserver + FastChannels + PrismCast + Criterion 24/7 bridge for Channels DVR |
+| iptv | App stacks LXC | IPTV feeds for Channels DVR: MLBserver, FastChannels, iptv-catalog + EPG, Criterion 24/7 bridge, PBS VLC bridge |
 | it-tools | App stacks LXC | IT Tools developer utilities |
 | links | App stacks LXC | Link shortener |
 | mqtt-explorer | App stacks LXC | MQTT Explorer broker browser |
@@ -87,11 +87,11 @@ Containers with persistent data:
 - `fastchannels` — FastChannels data
 - `homepage` — dashboard config
 - `icecast` — icecast config
+- `iptv-catalog` — channel catalog and custom playlists (SQLite)
 - `mlbserver` — MLB account data
 - `miniflux-db` — Miniflux feeds, entries and users
 - `mqtt-explorer` — MQTT Explorer settings
 - `nut2mqtt` — NUT config, bridge config and data
-- `prismcast` — PrismCast config, channels and Chrome profile (TV provider logins)
 - `slash` — link shortener database
 - `starling2mqtt` — bridge config and data
 - `transfersh` — uploaded files
