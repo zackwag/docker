@@ -175,6 +175,19 @@ file_paths = ["compose.yaml"]
 ##
 
 [[stack]]
+name = "links"
+[stack.config]
+server = "app-stacks"
+poll_for_updates = true
+auto_update = true
+auto_update_all_services = true
+linked_repo = "docker"
+run_directory = "stacks/links"
+file_paths = ["compose.yaml"]
+
+##
+
+[[stack]]
 name = "mqtt-explorer"
 [stack.config]
 server = "app-stacks"
@@ -274,19 +287,6 @@ SAMBA_ADMIN_PASSWORD=[[SAMBA_ADMIN_PASSWORD]]
 SAMBA_RETROARCH_USER=[[SAMBA_RETROARCH_USER]]
 SAMBA_RETROARCH_PASSWORD=[[SAMBA_RETROARCH_PASSWORD]]
 """
-
-##
-
-[[stack]]
-name = "slash"
-[stack.config]
-server = "app-stacks"
-poll_for_updates = true
-auto_update = true
-auto_update_all_services = true
-linked_repo = "docker"
-run_directory = "stacks/slash"
-file_paths = ["compose.yaml"]
 
 ##
 
