@@ -1,6 +1,6 @@
 services:
   writefreely:
-    image: algernon/writefreely:latest
+    image: tourblion/writefreely:latest
     container_name: writefreely
     restart: unless-stopped
     ports:
