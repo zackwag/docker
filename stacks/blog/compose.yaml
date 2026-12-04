@@ -10,3 +10,6 @@ services:
       - 8250:8080
     volumes:
       - /docker/writefreely/data:/data
+    healthcheck:
+      # Upstream's `wget --spider` hangs up after the headers, so WriteFreely logs every check as a 500.
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/"]
