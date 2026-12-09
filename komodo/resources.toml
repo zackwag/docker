@@ -43,8 +43,6 @@ name = "caddy"
 [stack.config]
 server = "caddy"
 auto_update = true
-# Only redeploy the service whose image changed, so a caddy-ui or backup update doesn't restart Caddy.
-auto_update_all_services = false
 linked_repo = "docker"
 run_directory = "stacks/caddy"
 file_paths = ["compose.yaml"]
@@ -148,8 +146,6 @@ name = "mqtt"
 server = "app-stacks"
 poll_for_updates = true
 auto_update = true
-# Only redeploy the service whose image changed, so one bridge's update doesn't restart the others.
-auto_update_all_services = false
 linked_repo = "docker"
 run_directory = "stacks/mqtt"
 file_paths = ["compose.yaml"]
@@ -198,9 +194,9 @@ file_paths = ["compose.yaml"]
 name = "wfmzplus-bridge"
 [stack.config]
 server = "app-stacks"
+run_build = true
 linked_repo = "wfmzplus-bridge"
 file_paths = ["compose.example.yaml"]
-run_build = true
 environment = """
 WFMZPLUS_BRIDGE_PORT=3139
 """
@@ -302,24 +298,6 @@ name = "Home Assistant"
 enabled = true
 endpoint.type = "Custom"
 endpoint.params.url = "http://192.168.4.90:8123/api/webhook/-jzw7PvzlmF6pCfUToOqFsu8d"
-alert_types = [
-  "ServerUnreachable",
-  "ServerCpu",
-  "ServerMem",
-  "ServerDisk",
-  "BuildFailed",
-  "RepoBuildFailed",
-  "ActionFailed",
-  "ProcedureFailed"
-]
-
-##
-
-[[alerter]]
-name = "Ntfy"
-[alerter.config]
-endpoint.type = "Ntfy"
-endpoint.params.url = "https://ntfy.sh/zackwag-homelab-4f8x2q"
 alert_types = [
   "ServerUnreachable",
   "ServerCpu",
