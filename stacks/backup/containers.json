@@ -1,11 +1,5 @@
 [
     {
-        "container_name": "darkice",
-        "source_folder": "/source/darkice",
-        "destination_folder": "/destination/darkice",
-        "retention_days": 7
-    },
-    {
         "container_name": "ecobeealerts2mqtt",
         "source_folder": "/source/ecobeealerts2mqtt",
         "destination_folder": "/destination/ecobeealerts2mqtt",
@@ -27,12 +21,6 @@
         "container_name": "homepage",
         "source_folder": "/source/homepage",
         "destination_folder": "/destination/homepage",
-        "retention_days": 7
-    },
-    {
-        "container_name": "icecast",
-        "source_folder": "/source/icecast",
-        "destination_folder": "/destination/icecast",
         "retention_days": 7
     },
     {
