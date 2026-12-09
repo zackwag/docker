@@ -23,7 +23,6 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 | it-tools | App stacks LXC | IT Tools developer utilities |
 | links | App stacks LXC | Link shortener |
 | mqtt | App stacks LXC | MQTT bridges to Home Assistant (Channels DVR, Ecobee alerts, NUT UPS, Starling Home Hub) + MQTT Explorer |
-| radio | App stacks LXC | Icecast + Darkice internet radio |
 | rss | App stacks LXC | Miniflux RSS reader + Postgres |
 | trashday | App stacks LXC | Philadelphia trash and recycling day page and calendar feeds |
 | wfmzplus-bridge | App stacks LXC | WFMZ+ live channels as an M3U playlist for Channels DVR, built from the private wfmzplus-bridge repo |
@@ -78,12 +77,10 @@ Containers with persistent data:
 
 - `caddy` — Caddyfile, TLS data, logs
 - `caddy-ui-backend` — caddy-ui config
-- `darkice` — darkice config
 - `ecobeealerts2mqtt` — ecobee alerts bridge data
 - `eero-ui` — eero session and metrics history
 - `fastchannels` — FastChannels data
 - `homepage` — dashboard config
-- `icecast` — icecast config
 - `iptv-catalog` — channel catalog and custom playlists (SQLite)
 - `miniflux-db` — Miniflux feeds, entries and users
 - `mlbserver` — MLB account data
@@ -98,14 +95,6 @@ Containers with persistent data:
 ### Special Requirements
 
 #### App stacks LXC
-
-- Must be privileged for `/dev/snd` passthrough (required by `darkice`)
-- Add to the LXC config in Proxmox:
-
-  ```text
-  lxc.cgroup2.devices.allow: c 116:* rwm
-  lxc.mount.entry: /dev/snd dev/snd none bind,optional,create=dir
-  ```
 
 - Install rclone and the Docker rclone volume plugin for the `backup` stack
 
