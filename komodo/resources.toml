@@ -105,9 +105,9 @@ linked_repo = "docker"
 run_directory = "stacks/iptv"
 file_paths = ["compose.yaml"]
 environment = """
-MLB_USERNAME=[[MLB_USERNAME]]
+MLB_USERNAME=zackwag@gmail.com
 MLB_PASSWORD=[[MLB_PASSWORD]]
-CRITERION_EMAIL=[[CRITERION_EMAIL]]
+CRITERION_EMAIL=zackwag@gmailcom
 CRITERION_PASSWORD=[[CRITERION_PASSWORD]]
 TMDB_API_KEY=[[TMDB_API_KEY]]
 """
