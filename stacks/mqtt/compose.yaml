@@ -1,14 +1,4 @@
 services:
-  channels2mqtt:
-    image: zackwag/channels2mqtt:latest
-    container_name: channels2mqtt
-    restart: unless-stopped
-    environment:
-      - CHANNELS_HOST=192.168.4.25
-      - MQTT_HOST=192.168.4.90
-      - MQTT_USER=channels2mqtt
-      - MQTT_PASS=${CHANNELS2MQTT_PASSWORD}
-      - INCLUDE_IMPORTS=false
   ecobee-alerts-2-mqtt:
     image: zackwag/ecobeealerts2mqtt:latest
     container_name: ecobeealerts2mqtt
