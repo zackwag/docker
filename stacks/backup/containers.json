@@ -66,12 +66,6 @@
         "retention_days": 7
     },
     {
-        "container_name": "starling2mqtt",
-        "source_folder": "/source/starling2mqtt",
-        "destination_folder": "/destination/starling2mqtt",
-        "retention_days": 7
-    },
-    {
         "container_name": "transfersh",
         "source_folder": "/source/transfersh/web",
         "destination_folder": "/destination/transfersh",
