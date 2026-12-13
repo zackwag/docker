@@ -36,12 +36,6 @@
         "retention_days": 7
     },
     {
-        "container_name": "mqtt-explorer",
-        "source_folder": "/source/mqtt-explorer",
-        "destination_folder": "/destination/mqtt-explorer",
-        "retention_days": 7
-    },
-    {
         "container_name": "phila-trashday",
         "source_folder": "/source/phila-trashday/data",
         "destination_folder": "/destination/phila-trashday",
