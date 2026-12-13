@@ -149,10 +149,6 @@ auto_update = true
 linked_repo = "docker"
 run_directory = "stacks/mqtt"
 file_paths = ["compose.yaml"]
-environment = """
-ECOBEEALERTS2MQTT_PASSWORD=[[ECOBEEALERTS2MQTT_PASSWORD]]
-ECOBEE_API_KEY=[[ECOBEE_API_KEY]]
-"""
 
 ##
 

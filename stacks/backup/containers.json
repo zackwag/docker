@@ -1,11 +1,5 @@
 [
     {
-        "container_name": "ecobeealerts2mqtt",
-        "source_folder": "/source/ecobeealerts2mqtt",
-        "destination_folder": "/destination/ecobeealerts2mqtt",
-        "retention_days": 7
-    },
-    {
         "container_name": "eero-ui",
         "source_folder": "/source/eero-ui",
         "destination_folder": "/destination/eero-ui",
@@ -45,12 +39,6 @@
         "container_name": "mqtt-explorer",
         "source_folder": "/source/mqtt-explorer",
         "destination_folder": "/destination/mqtt-explorer",
-        "retention_days": 7
-    },
-    {
-        "container_name": "nut2mqtt",
-        "source_folder": "/source/nut2mqtt",
-        "destination_folder": "/destination/nut2mqtt",
         "retention_days": 7
     },
     {
