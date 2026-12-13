@@ -22,7 +22,7 @@ Homelab Docker stacks managed by [Komodo](https://komo.do), running on Proxmox L
 | iptv | App stacks LXC | IPTV feeds for Channels DVR: MLBserver, FastChannels, iptv-catalog + EPG, Criterion 24/7 bridge, PBS VLC bridge |
 | it-tools | App stacks LXC | IT Tools developer utilities |
 | links | App stacks LXC | Link shortener |
-| mqtt | App stacks LXC | MQTT bridges to Home Assistant (Ecobee alerts, NUT UPS) + MQTT Explorer |
+| mqtt | App stacks LXC | MQTT Explorer |
 | rss | App stacks LXC | Miniflux RSS reader + Postgres |
 | trashday | App stacks LXC | Philadelphia trash and recycling day page and calendar feeds |
 | wfmzplus-bridge | App stacks LXC | WFMZ+ live channels as an M3U playlist for Channels DVR, built from the private wfmzplus-bridge repo |
@@ -77,7 +77,6 @@ Containers with persistent data:
 
 - `caddy` — Caddyfile, TLS data, logs
 - `caddy-ui-backend` — caddy-ui config
-- `ecobeealerts2mqtt` — ecobee alerts bridge data
 - `eero-ui` — eero session and metrics history
 - `fastchannels` — FastChannels data
 - `homepage` — dashboard config
@@ -85,7 +84,6 @@ Containers with persistent data:
 - `miniflux-db` — Miniflux feeds, entries and users
 - `mlbserver` — MLB account data
 - `mqtt-explorer` — MQTT Explorer settings
-- `nut2mqtt` — NUT config, bridge config and data
 - `phila-trashday` — saved addresses and their feed IDs
 - `slash` — link shortener database
 - `transfersh` — uploaded files
