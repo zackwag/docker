@@ -141,18 +141,6 @@ file_paths = ["compose.yaml"]
 ##
 
 [[stack]]
-name = "mqtt"
-[stack.config]
-server = "app-stacks"
-poll_for_updates = true
-auto_update = true
-linked_repo = "docker"
-run_directory = "stacks/mqtt"
-file_paths = ["compose.yaml"]
-
-##
-
-[[stack]]
 name = "rss"
 [stack.config]
 server = "app-stacks"
