@@ -9,7 +9,7 @@ services:
       - /docker/mlbserver/data:/mlbserver/data_directory
     environment:
       - TZ=America/New_York
-      - account_username=${EMAIL}
+      - account_username=zackwag@gmail.com
       - account_password=${MLB_PASSWORD}
       - fav_teams=PHI
   fastchannels:
@@ -50,7 +50,7 @@ services:
     ports:
       - 3140:8080
     environment:
-      - CRITERION_EMAIL=${EMAIL}
+      - CRITERION_EMAIL=zackwag@gmail.com
       - CRITERION_PASSWORD=${CRITERION_PASSWORD}
       - TMDB_API_KEY=${TMDB_API_KEY}
   vlc-bridge-pbs:
