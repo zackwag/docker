@@ -47,6 +47,7 @@ linked_repo = "docker"
 run_directory = "stacks/caddy"
 file_paths = ["compose.yaml"]
 environment = """
+EMAIL=[[EMAIL]]
 UPLOAD_TOKEN=[[UPLOAD_TOKEN]]
 """
 
