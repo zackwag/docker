@@ -71,6 +71,7 @@ services:
       - PYTHONUNBUFFERED=1
       - TZ=America/New_York
       - MODE=spoke
+      - BACKUP_TOKEN=${BACKUP_TOKEN:?}
 networks:
   caddy-ui:
     driver: bridge
