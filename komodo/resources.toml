@@ -48,6 +48,7 @@ run_directory = "stacks/caddy"
 file_paths = ["compose.yaml"]
 environment = """
 UPLOAD_TOKEN=[[UPLOAD_TOKEN]]
+URI_HOME_ASSISTANT_CLOUD=[[URI_HOME_ASSISTANT_CLOUD]]
 """
 
 ##

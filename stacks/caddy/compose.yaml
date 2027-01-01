@@ -22,7 +22,7 @@ services:
       - UPSTREAM_PROMETHEUS=192.168.4.75
       - UPSTREAM_PVE=192.168.4.67
       - UPLOAD_TOKEN=${UPLOAD_TOKEN}
-      - URI_HOME_ASSISTANT_CLOUD=https://0oe2it8s8zprxdyk18wlgkop1nck791h.ui.nabu.casa
+      - URI_HOME_ASSISTANT_CLOUD=${URI_HOME_ASSISTANT_CLOUD:?}
     volumes:
       - /docker/caddy/Caddyfile:/etc/caddy/Caddyfile
       - /docker/caddy/data:/data
@@ -65,7 +65,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /docker/container-backup-caddy/config:/app/config
-      - /docker:/source
+      - /docker:/source:ro
       - onedrive:/destination
     environment:
       - PYTHONUNBUFFERED=1

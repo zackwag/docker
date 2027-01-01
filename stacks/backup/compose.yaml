@@ -8,7 +8,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /docker/container-backup-core/config:/app/config
-      - /docker:/source
+      - /docker:/source:ro
       - onedrive:/destination
     environment:
       - PYTHONUNBUFFERED=1
