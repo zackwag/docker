@@ -84,7 +84,7 @@ Containers with persistent data:
 - `mlbserver` — MLB account data
 - `phila-trashday` — saved addresses and their feed IDs
 - `slash` — link shortener database
-- `transfersh` — uploaded files
+- `transfersh` — custom web frontend only; uploads are left out to keep archives small
 - `writefreely` — blog database and keys
 
 ### Special Requirements
