@@ -278,7 +278,7 @@ name = "Home Assistant"
 [alerter.config]
 enabled = true
 endpoint.type = "Custom"
-endpoint.params.url = "http://192.168.4.90:8123/api/webhook/-jzw7PvzlmF6pCfUToOqFsu8d"
+endpoint.params.url = "http://192.168.4.90:8123/api/webhook/[[HA_KOMODO_WEBHOOK_ID]]"
 alert_types = [
   "ServerUnreachable",
   "ServerCpu",
