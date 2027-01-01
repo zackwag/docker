@@ -22,6 +22,9 @@ auto_update_all_services = true
 linked_repo = "docker"
 run_directory = "stacks/backup"
 file_paths = ["compose.yaml"]
+environment = """
+BACKUP_TOKEN=[[BACKUP_TOKEN]]
+"""
 
 ##
 
@@ -49,6 +52,7 @@ file_paths = ["compose.yaml"]
 environment = """
 UPLOAD_TOKEN=[[UPLOAD_TOKEN]]
 URI_HOME_ASSISTANT_CLOUD=[[URI_HOME_ASSISTANT_CLOUD]]
+BACKUP_TOKEN=[[BACKUP_TOKEN]]
 """
 
 ##
