@@ -280,7 +280,7 @@ executions = [
 [[alerter]]
 name = "Home Assistant"
 [alerter.config]
-enabled = true
+enabled = false
 endpoint.type = "Custom"
 endpoint.params.url = "http://192.168.4.90:8123/api/webhook/[[HA_KOMODO_WEBHOOK_ID]]"
 alert_types = [
